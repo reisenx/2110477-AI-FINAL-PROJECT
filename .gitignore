@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# PyInstaller output (Othello.exe is published on the Releases page)
+game/build/
+game/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
