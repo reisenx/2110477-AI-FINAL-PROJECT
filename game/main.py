@@ -1,5 +1,6 @@
 """Othello vs Alpha-Beta - pygame GUI (human vs iterative-deepening alpha-beta bot)."""
 
+import contextlib
 import os
 import random
 import sys
@@ -182,10 +183,9 @@ class App:
         self.selftest = selftest
         self.screen = pygame.display.set_mode((W, H))
         pygame.display.set_caption("Othello vs Alpha-Beta")
-        try:
+        # The window icon is cosmetic, so a missing or unreadable file is ignored.
+        with contextlib.suppress(pygame.error, FileNotFoundError):
             pygame.display.set_icon(pygame.image.load(os.path.join(BASE, "icon.png")))
-        except Exception:
-            pass
         self.clock = pygame.time.Clock()
         self.human = E.BLACK
         self.think_idx = 1
@@ -628,12 +628,11 @@ def selftest():
 
 
 def main():
-    try:
+    # Sharp rendering on high-DPI Windows screens. ctypes.windll only exists on Windows.
+    with contextlib.suppress(ImportError, AttributeError, OSError):
         import ctypes
 
         ctypes.windll.user32.SetProcessDPIAware()
-    except Exception:
-        pass
     if "--selftest" in sys.argv:
         selftest()
     App().run()

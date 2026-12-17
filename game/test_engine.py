@@ -72,7 +72,7 @@ def _src():
     sys.path.insert(0, SRC)
     try:
         import othello_core as core
-    except Exception:
+    except ImportError:
         pytest.skip("src import failed")
     return core
 

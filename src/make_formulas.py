@@ -143,10 +143,12 @@ def render(name, body, theme_name):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         (tmp / "f.tex").write_text(tex, encoding="utf-8")
-        run = {"cwd": tmp, "check": True, "capture_output": True}
-        subprocess.run(["latex", "-interaction=nonstopmode", "f.tex"], **run)
+        run = {"cwd": tmp, "capture_output": True}
+        subprocess.run(
+            ["latex", "-interaction=nonstopmode", "f.tex"], check=True, **run
+        )
         cmd = ["dvipng", "-T", "tight", "-bg", "Transparent", "-D", str(RES)]
-        subprocess.run([*cmd, "-o", "f.png", "f.dvi"], **run)
+        subprocess.run([*cmd, "-o", "f.png", "f.dvi"], check=True, **run)
         img = Image.open(tmp / "f.png").convert("RGBA")
         pad = round(PAD * DPI)
         size = (img.width + 2 * pad, img.height + 2 * pad)
