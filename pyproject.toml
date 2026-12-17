@@ -1,0 +1,29 @@
+[project]
+name = "othello-ai"
+version = "1.0.0"
+description = "Othello game-playing agents and a pygame demo (2110477 Artificial Intelligence final project)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy",
+    "matplotlib",
+    "ipywidgets",
+    "pygame",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel",
+    "pytest",
+    "pyinstaller",
+    "pillow",
+    "black[jupyter]",
+    "ruff",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["src", "game"]
